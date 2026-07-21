@@ -1,0 +1,1793 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Género Lírico · Plataforma Educativa</title>
+    <style>
+        /* ===== RESET Y BASE ===== */
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        :root {
+            --bg: #faf3ed;
+            --bg-card: rgba(255, 245, 235, 0.65);
+            --text: #2e241e;
+            --text-light: #5f4a3a;
+            --primary: #a66b4a;
+            --primary-light: #c99b7a;
+            --accent: #d4a373;
+            --accent2: #b5835a;
+            --shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+            --glass: rgba(255, 240, 230, 0.35);
+            --border-glass: rgba(255, 255, 255, 0.3);
+            --radius: 24px;
+            --transition: 0.3s ease;
+            --font: 'Segoe UI', 'Roboto', 'Georgia', serif;
+        }
+        .dark {
+            --bg: #1f1a16;
+            --bg-card: rgba(50, 40, 34, 0.80);
+            --text: #efe6de;
+            --text-light: #c6b4a2;
+            --primary: #d4a373;
+            --primary-light: #c99b7a;
+            --accent: #e6b88a;
+            --shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
+            --glass: rgba(40, 32, 28, 0.60);
+            --border-glass: rgba(255, 255, 255, 0.06);
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: var(--font);
+            background: var(--bg);
+            color: var(--text);
+            transition: background 0.4s, color 0.4s;
+            line-height: 1.7;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        a,
+        button {
+            transition: var(--transition);
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary-light);
+            border-radius: 12px;
+        }
+
+        /* ===== BIENVENIDA ===== */
+        #welcome {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: var(--bg);
+            backdrop-filter: blur(4px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+            padding: 2rem;
+            text-align: center;
+        }
+        #welcome.hidden {
+            opacity: 0;
+            transform: scale(1.05);
+            pointer-events: none;
+        }
+        #welcome .icon {
+            width: 140px;
+            height: 140px;
+            margin-bottom: 2rem;
+            filter: drop-shadow(0 8px 30px rgba(166, 107, 74, 0.3));
+        }
+        #welcome h1 {
+            font-size: 4.2rem;
+            font-weight: 300;
+            letter-spacing: 6px;
+            background: linear-gradient(135deg, var(--primary), var(--accent), var(--primary-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+        }
+        #welcome p {
+            font-size: 1.3rem;
+            color: var(--text-light);
+            margin-bottom: 2.5rem;
+            max-width: 600px;
+            font-style: italic;
+        }
+        #welcome .btn-start {
+            padding: 1rem 4rem;
+            border: none;
+            border-radius: 60px;
+            background: var(--primary);
+            color: #fff;
+            font-size: 1.3rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 12px 30px rgba(166, 107, 74, 0.3);
+            transition: transform 0.2s, box-shadow 0.2s;
+            letter-spacing: 1px;
+        }
+        #welcome .btn-start:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 18px 40px rgba(166, 107, 74, 0.4);
+        }
+
+        /* ===== HEADER ===== */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: var(--bg-card);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border-glass);
+            padding: 0.6rem 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            box-shadow: var(--shadow);
+            transition: background 0.4s;
+        }
+        header .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: var(--primary);
+            white-space: nowrap;
+        }
+        header .logo svg {
+            width: 36px;
+            height: 36px;
+            fill: var(--primary);
+        }
+        header .search-wrap {
+            flex: 1 1 240px;
+            position: relative;
+        }
+        header .search-wrap input {
+            width: 100%;
+            padding: 0.6rem 1rem 0.6rem 2.6rem;
+            border: none;
+            border-radius: 40px;
+            background: var(--glass);
+            backdrop-filter: blur(4px);
+            color: var(--text);
+            font-size: 0.95rem;
+            border: 1px solid var(--border-glass);
+            transition: 0.2s;
+            outline: none;
+        }
+        header .search-wrap input:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(212, 163, 115, 0.2);
+        }
+        header .search-wrap svg {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 20px;
+            height: 20px;
+            stroke: var(--text-light);
+        }
+        header .progress-wrap {
+            flex: 1 1 120px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+        header .progress-bar {
+            flex: 1;
+            height: 6px;
+            background: var(--glass);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        header .progress-bar .fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            border-radius: 12px;
+            transition: width 0.5s;
+        }
+        header .theme-toggle,
+        header .back-top {
+            background: var(--glass);
+            border: 1px solid var(--border-glass);
+            border-radius: 40px;
+            padding: 0.5rem 0.9rem;
+            cursor: pointer;
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.9rem;
+            backdrop-filter: blur(4px);
+            transition: 0.2s;
+        }
+        header .theme-toggle:hover,
+        header .back-top:hover {
+            background: var(--primary-light);
+            color: #fff;
+        }
+        header .back-top svg {
+            width: 18px;
+            height: 18px;
+            stroke: currentColor;
+        }
+
+        /* ===== LAYOUT ===== */
+        .app {
+            display: flex;
+            flex: 1;
+        }
+
+        /* ===== MENÚ LATERAL ===== */
+        aside {
+            width: 270px;
+            flex-shrink: 0;
+            background: var(--bg-card);
+            backdrop-filter: blur(8px);
+            border-right: 1px solid var(--border-glass);
+            padding: 1.5rem 0.8rem;
+            height: calc(100vh - 72px);
+            position: sticky;
+            top: 72px;
+            overflow-y: auto;
+            transition: background 0.4s;
+            display: none;
+        }
+        aside nav ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.2rem;
+        }
+        aside nav ul li a {
+            display: block;
+            padding: 0.5rem 0.8rem;
+            border-radius: 12px;
+            color: var(--text-light);
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: 0.2s;
+            cursor: pointer;
+            border-left: 3px solid transparent;
+        }
+        aside nav ul li a:hover,
+        aside nav ul li a.active {
+            background: var(--glass);
+            color: var(--text);
+            border-left-color: var(--accent);
+        }
+        @media (min-width: 900px) {
+            aside {
+                display: block;
+            }
+            .main-content {
+                padding: 2rem 2.5rem;
+            }
+        }
+
+        /* ===== CONTENIDO PRINCIPAL ===== */
+        .main-content {
+            flex: 1;
+            padding: 1.5rem 1.2rem;
+            max-width: 1100px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        /* ===== TARJETAS ===== */
+        .section-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(8px);
+            border: 1px solid var(--border-glass);
+            border-radius: var(--radius);
+            padding: 2rem 2rem 2.5rem;
+            margin-bottom: 3rem;
+            box-shadow: var(--shadow);
+            transition: background 0.4s, transform 0.2s;
+            scroll-margin-top: 80px;
+        }
+        .section-card h2 {
+            font-size: 2rem;
+            font-weight: 400;
+            color: var(--primary);
+            border-bottom: 2px solid var(--border-glass);
+            padding-bottom: 0.6rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .section-card h2 svg {
+            width: 28px;
+            height: 28px;
+            fill: var(--accent);
+        }
+        .section-card h3 {
+            font-weight: 500;
+            color: var(--primary-light);
+            margin: 1.2rem 0 0.6rem;
+            font-size: 1.3rem;
+        }
+        .section-card p {
+            margin-bottom: 0.8rem;
+            color: var(--text-light);
+        }
+        .section-card ul,
+        .section-card ol {
+            padding-left: 1.6rem;
+            margin-bottom: 1rem;
+            color: var(--text-light);
+        }
+        .section-card .highlight-box {
+            background: var(--glass);
+            border-left: 6px solid var(--accent);
+            padding: 1rem 1.5rem;
+            border-radius: 12px;
+            margin: 1.2rem 0;
+            font-style: italic;
+        }
+        .section-card .grid-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 1.2rem;
+            margin: 1.2rem 0;
+        }
+        .section-card .grid-cards .mini-card {
+            background: var(--glass);
+            border-radius: 16px;
+            padding: 1rem;
+            text-align: center;
+            border: 1px solid var(--border-glass);
+            transition: 0.25s;
+            backdrop-filter: blur(4px);
+        }
+        .section-card .grid-cards .mini-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
+        }
+
+        /* ===== ACORDEÓN ===== */
+        .accordion {
+            margin: 1rem 0;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--border-glass);
+        }
+        .accordion-item {
+            border-bottom: 1px solid var(--border-glass);
+        }
+        .accordion-item:last-child {
+            border-bottom: none;
+        }
+        .accordion-header {
+            background: var(--glass);
+            padding: 1rem 1.4rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+        .accordion-header:hover {
+            background: rgba(212, 163, 115, 0.10);
+        }
+        .accordion-header .arrow {
+            transition: transform 0.3s;
+            font-size: 1.2rem;
+        }
+        .accordion-item.open .accordion-header .arrow {
+            transform: rotate(180deg);
+        }
+        .accordion-body {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, padding 0.3s;
+            padding: 0 1.4rem;
+            background: var(--bg-card);
+        }
+        .accordion-item.open .accordion-body {
+            max-height: 800px;
+            padding: 1.2rem 1.4rem;
+        }
+
+        /* ===== TABLAS ===== */
+        .table-wrap {
+            overflow-x: auto;
+            margin: 1.2rem 0;
+            border-radius: 16px;
+            border: 1px solid var(--border-glass);
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.95rem;
+            background: var(--glass);
+        }
+        th,
+        td {
+            padding: 0.8rem 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border-glass);
+        }
+        th {
+            background: var(--primary);
+            color: #fff;
+            font-weight: 500;
+        }
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* ===== GALERÍA ===== */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 1.2rem;
+            margin: 1.5rem 0;
+        }
+        .gallery-item {
+            border-radius: 16px;
+            overflow: hidden;
+            cursor: pointer;
+            position: relative;
+            aspect-ratio: 4/3;
+            background: var(--glass);
+            border: 1px solid var(--border-glass);
+            transition: 0.25s;
+        }
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .gallery-item:hover {
+            transform: scale(1.02);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+        }
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            z-index: 9998;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(12px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+        .lightbox.open {
+            display: flex;
+        }
+        .lightbox img {
+            max-width: 80vw;
+            max-height: 80vh;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+        }
+        .lightbox .close-lb {
+            position: absolute;
+            top: 30px;
+            right: 40px;
+            font-size: 3rem;
+            color: #fff;
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+        .lightbox .nav-lb {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.15);
+            border: none;
+            color: #fff;
+            font-size: 2.5rem;
+            padding: 0.5rem 1.2rem;
+            border-radius: 60px;
+            cursor: pointer;
+            backdrop-filter: blur(4px);
+        }
+        .lightbox .nav-lb.prev {
+            left: 20px;
+        }
+        .lightbox .nav-lb.next {
+            right: 20px;
+        }
+        .lightbox .caption {
+            position: absolute;
+            bottom: 40px;
+            color: #fff;
+            background: rgba(0, 0, 0, 0.5);
+            padding: 0.8rem 2rem;
+            border-radius: 60px;
+            font-size: 1rem;
+        }
+
+        /* ===== MAPA CONCEPTUAL ===== */
+        .concept-map {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.2rem;
+            margin: 1.5rem 0;
+            padding: 1.5rem;
+            background: var(--glass);
+            border-radius: var(--radius);
+            border: 1px solid var(--border-glass);
+        }
+        .concept-map .node {
+            background: var(--bg-card);
+            padding: 0.8rem 1.6rem;
+            border-radius: 40px;
+            border: 1px solid var(--border-glass);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+            font-weight: 500;
+            color: var(--primary);
+            transition: 0.2s;
+        }
+        .concept-map .node.central {
+            background: var(--primary);
+            color: #fff;
+            font-size: 1.2rem;
+            padding: 1rem 2.4rem;
+        }
+        .concept-map .arrow {
+            font-size: 1.8rem;
+            color: var(--primary-light);
+            align-self: center;
+        }
+
+        /* ===== LÍNEA DE TIEMPO ===== */
+        .timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+            margin: 1.5rem 0;
+            padding-left: 1.2rem;
+            border-left: 4px solid var(--accent);
+        }
+        .timeline-item {
+            display: flex;
+            gap: 1.2rem;
+            align-items: baseline;
+        }
+        .timeline-item .year {
+            font-weight: 700;
+            color: var(--primary);
+            min-width: 80px;
+            font-size: 1.1rem;
+        }
+        .timeline-item .desc {
+            color: var(--text-light);
+        }
+
+        /* ===== QUIZ ===== */
+        .quiz-question {
+            background: var(--glass);
+            padding: 1.5rem;
+            border-radius: 16px;
+            margin: 1.2rem 0;
+            border: 1px solid var(--border-glass);
+        }
+        .quiz-question .options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+            margin: 0.8rem 0;
+        }
+        .quiz-question .options label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 0.4rem 0.8rem;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: 0.15s;
+        }
+        .quiz-question .options label:hover {
+            background: rgba(212, 163, 115, 0.08);
+        }
+        .quiz-question .options input[type="radio"],
+        .quiz-question .options input[type="checkbox"] {
+            accent-color: var(--accent);
+            width: 18px;
+            height: 18px;
+        }
+        .quiz-result {
+            font-weight: 600;
+            margin: 1rem 0;
+            padding: 1rem;
+            border-radius: 16px;
+            background: var(--glass);
+        }
+        .btn {
+            padding: 0.6rem 1.8rem;
+            border: none;
+            border-radius: 40px;
+            background: var(--primary);
+            color: #fff;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 0.95rem;
+        }
+        .btn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 6px 20px rgba(166, 107, 74, 0.3);
+        }
+        .btn-secondary {
+            background: var(--glass);
+            color: var(--text);
+            border: 1px solid var(--border-glass);
+        }
+        .btn-secondary:hover {
+            background: var(--primary-light);
+            color: #fff;
+        }
+
+        /* ===== JUEGOS ===== */
+        .game-container {
+            margin: 1.5rem 0;
+            padding: 1.5rem;
+            background: var(--glass);
+            border-radius: var(--radius);
+            border: 1px solid var(--border-glass);
+        }
+        .flashcard {
+            perspective: 800px;
+            width: 100%;
+            max-width: 360px;
+            margin: 0 auto;
+            height: 200px;
+            cursor: pointer;
+        }
+        .flashcard .inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+        .flashcard.flipped .inner {
+            transform: rotateY(180deg);
+        }
+        .flashcard .front,
+        .flashcard .back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            text-align: center;
+            background: var(--bg-card);
+            border: 1px solid var(--border-glass);
+            box-shadow: var(--shadow);
+            font-size: 1.1rem;
+        }
+        .flashcard .back {
+            transform: rotateY(180deg);
+            background: var(--primary);
+            color: #fff;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 899px) {
+            aside {
+                display: none;
+            }
+            header {
+                padding: 0.6rem 1rem;
+                gap: 0.8rem;
+            }
+            header .logo span {
+                display: none;
+            }
+            .main-content {
+                padding: 1rem;
+            }
+            #welcome h1 {
+                font-size: 2.8rem;
+            }
+            #welcome p {
+                font-size: 1.1rem;
+            }
+            .section-card {
+                padding: 1.2rem;
+            }
+            .lightbox img {
+                max-width: 95vw;
+                max-height: 70vh;
+            }
+            .lightbox .nav-lb {
+                font-size: 1.8rem;
+                padding: 0.3rem 0.8rem;
+            }
+        }
+        @media (max-width: 480px) {
+            header .progress-wrap span {
+                display: none;
+            }
+            header .back-top span {
+                display: none;
+            }
+            .gallery {
+                grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+            }
+        }
+
+        /* ===== UTILITY ===== */
+        .text-center {
+            text-align: center;
+        }
+        .mt-2 {
+            margin-top: 2rem;
+        }
+        .flex-center {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            border: 0;
+        }
+        .highlight {
+            background: #f7e4b0;
+            color: #2c241c;
+            padding: 0 0.2rem;
+            border-radius: 4px;
+        }
+        .dark .highlight {
+            background: #b8863d;
+            color: #1e1a16;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== BIENVENIDA ===== -->
+    <section id="welcome" role="dialog" aria-label="Bienvenida al Género Lírico">
+        <svg class="icon" viewBox="0 0 100 100" aria-hidden="true">
+            <circle cx="50" cy="50" r="45" fill="none" stroke="var(--primary)" stroke-width="2"/>
+            <path d="M30 40 L50 20 L70 40 L70 70 L50 80 L30 70 Z" fill="var(--primary)" opacity="0.2"/>
+            <path d="M40 50 L50 35 L60 50 L60 65 L50 72 L40 65 Z" fill="var(--accent)" opacity="0.5"/>
+            <line x1="50" y1="20" x2="50" y2="35" stroke="var(--primary)" stroke-width="2"/>
+            <line x1="50" y1="72" x2="50" y2="80" stroke="var(--primary)" stroke-width="2"/>
+            <circle cx="50" cy="50" r="10" fill="var(--accent)" opacity="0.25"/>
+            <path d="M35 55 Q50 45 65 55" stroke="var(--accent2)" stroke-width="2" fill="none"/>
+        </svg>
+        <h1>GÉNERO LÍRICO</h1>
+        <p>El arte de la palabra hecha sentimiento, ritmo y emoción.</p>
+        <button class="btn-start" id="startBtn" aria-label="Comenzar aprendizaje">Comenzar aprendizaje</button>
+    </section>
+
+    <!-- ===== HEADER ===== -->
+    <header role="banner">
+        <div class="logo">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/></svg>
+            <span>Género Lírico</span>
+        </div>
+        <div class="search-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="text" id="searchInput" placeholder="Buscar conceptos, poetas, obras..." aria-label="Buscador">
+        </div>
+        <div class="progress-wrap" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+            <span id="progressLabel">0%</span>
+            <div class="progress-bar"><div class="fill" id="progressFill" style="width:0%"></div></div>
+        </div>
+        <button class="theme-toggle" id="themeToggle" aria-label="Cambiar modo oscuro/claro">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+            <span>Modo</span>
+        </button>
+        <button class="back-top" id="backTop" aria-label="Volver arriba">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="18 15 12 9 6 15"/></svg>
+            <span>Arriba</span>
+        </button>
+    </header>
+
+    <!-- ===== LAYOUT ===== -->
+    <div class="app">
+        <!-- MENÚ LATERAL -->
+        <aside role="navigation" aria-label="Índice de temas del Género Lírico">
+            <nav>
+                <ul id="navList">
+                    <li><a href="#intro" data-target="intro">Introducción</a></li>
+                    <li><a href="#origen" data-target="origen">Origen</a></li>
+                    <li><a href="#historia" data-target="historia">Historia</a></li>
+                    <li><a href="#definicion" data-target="definicion">Definición</a></li>
+                    <li><a href="#caracteristicas" data-target="caracteristicas">Características</a></li>
+                    <li><a href="#elementos" data-target="elementos">Elementos</a></li>
+                    <li><a href="#yopoetico" data-target="yopoetico">Yo poético</a></li>
+                    <li><a href="#hablante" data-target="hablante">Hablante lírico</a></li>
+                    <li><a href="#objeto" data-target="objeto">Objeto lírico</a></li>
+                    <li><a href="#motivo" data-target="motivo">Motivo lírico</a></li>
+                    <li><a href="#actitudes" data-target="actitudes">Actitudes líricas</a></li>
+                    <li><a href="#recursos" data-target="recursos">Recursos literarios</a></li>
+                    <li><a href="#figuras" data-target="figuras">Figuras literarias</a></li>
+                    <li><a href="#metrica" data-target="metrica">Métrica</a></li>
+                    <li><a href="#verso" data-target="verso">Verso</a></li>
+                    <li><a href="#estrofa" data-target="estrofa">Estrofa</a></li>
+                    <li><a href="#rima" data-target="rima">Rima</a></li>
+                    <li><a href="#especies" data-target="especies">Especies líricas</a></li>
+                    <li><a href="#autores" data-target="autores">Autores representativos</a></li>
+                    <li><a href="#obras" data-target="obras">Obras importantes</a></li>
+                    <li><a href="#importancia" data-target="importancia">Importancia</a></li>
+                    <li><a href="#ejemplos" data-target="ejemplos">Ejemplos</a></li>
+                    <li><a href="#curiosidades" data-target="curiosidades">Curiosidades</a></li>
+                    <li><a href="#errores" data-target="errores">Errores frecuentes</a></li>
+                    <li><a href="#actividades" data-target="actividades">Actividades</a></li>
+                    <li><a href="#ejercicios" data-target="ejercicios">Ejercicios</a></li>
+                    <li><a href="#quiz" data-target="quiz">Quiz</a></li>
+                    <li><a href="#conclusion" data-target="conclusion">Conclusión</a></li>
+                    <li><a href="#bibliografia" data-target="bibliografia">Bibliografía</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- CONTENIDO PRINCIPAL -->
+        <main class="main-content" id="mainContent" role="main">
+
+            <!-- ====== INTRODUCCIÓN ====== -->
+            <section id="intro" class="section-card" aria-labelledby="intro-title">
+                <h2 id="intro-title">🌸 Introducción</h2>
+                <p>El <strong>Género Lírico</strong> es la expresión más íntima y subjetiva de la literatura. A través de la palabra, el poeta revela sus emociones, pensamientos y percepciones del mundo. A diferencia de la narrativa, la lírica no cuenta una historia, sino que <strong>expresa un estado de ánimo</strong>.</p>
+                <div class="highlight-box">
+                    <strong>📌 ¿Sabías que?</strong> La palabra "lírica" proviene de la lira, un instrumento musical de la antigua Grecia con el que se acompañaban los poetas al recitar sus versos.
+                </div>
+                <p>En este recorrido exploraremos los elementos que conforman el género lírico, sus recursos, su evolución histórica y sus principales exponentes.</p>
+            </section>
+
+            <!-- ====== ORIGEN ====== -->
+            <section id="origen" class="section-card" aria-labelledby="origen-title">
+                <h2 id="origen-title">🕊️ Origen del Género Lírico</h2>
+                <p>El origen de la lírica se remonta a la <strong>antigua Grecia</strong>, donde los poetas como <strong>Safo</strong> y <strong>Alcéo</strong> componían cantos acompañados de la lira. Estas composiciones eran de carácter <strong>subjetivo</strong> y se centraban en el amor, la naturaleza y la reflexión personal.</p>
+                <div class="highlight-box">
+                    <strong>📜 Importante:</strong> La lírica griega se dividía en <em>monódica</em> (canto individual) y <em>coral</em> (interpretada por un coro). Safo es una de las primeras poetas conocidas de Occidente.
+                </div>
+                <p>En la Edad Media, la lírica trovadoresca floreció en Provenza, y más tarde, el <strong>Renacimiento</strong> consolidó el soneto y otras formas poéticas que perduran hasta hoy.</p>
+            </section>
+
+            <!-- ====== HISTORIA ====== -->
+            <section id="historia" class="section-card" aria-labelledby="historia-title">
+                <h2 id="historia-title">📜 Evolución histórica</h2>
+                <div class="timeline">
+                    <div class="timeline-item"><span class="year">S. VII a.C.</span><span class="desc">Safo y la lírica monódica en Lesbos</span></div>
+                    <div class="timeline-item"><span class="year">S. XIII</span><span class="desc">Trovadores y lírica cortés en Provenza</span></div>
+                    <div class="timeline-item"><span class="year">S. XVI</span><span class="desc">Renacimiento: Petrarca, soneto, Garcilaso</span></div>
+                    <div class="timeline-item"><span class="year">S. XIX</span><span class="desc">Romanticismo: Bécquer, Espronceda</span></div>
+                    <div class="timeline-item"><span class="year">S. XX</span><span class="desc">Vanguardias: Neruda, Lorca, Machado</span></div>
+                    <div class="timeline-item"><span class="year">Actualidad</span><span class="desc">Poesía contemporánea y experimental</span></div>
+                </div>
+            </section>
+
+            <!-- ====== DEFINICIÓN ====== -->
+            <section id="definicion" class="section-card" aria-labelledby="definicion-title">
+                <h2 id="definicion-title">📖 Definición</h2>
+                <p>El <strong>Género Lírico</strong> es aquel en el que el autor expresa sus <strong>sentimientos</strong>, <strong>emociones</strong> y <strong>reflexiones</strong> a través de un texto en verso (aunque también puede ser en prosa). Su función principal es <strong>transmitir una vivencia subjetiva</strong> y <strong>conmover al lector</strong>.</p>
+                <div class="highlight-box">
+                    <strong>📌 Recuerda:</strong> A diferencia de la narrativa, la lírica no prioriza la acción ni la construcción de personajes, sino la <em>expresión directa del yo poético</em>.
+                </div>
+            </section>
+
+            <!-- ====== CARACTERÍSTICAS ====== -->
+            <section id="caracteristicas" class="section-card" aria-labelledby="caracteristicas-title">
+                <h2 id="caracteristicas-title">✨ Características</h2>
+                <ul>
+                    <li><strong>Subjetividad</strong>: predomina la visión personal del poeta.</li>
+                    <li><strong>Función poética</strong>: el lenguaje se cuida, se trabaja y se embellece.</li>
+                    <li><strong>Ritmo y musicalidad</strong>: el verso y la rima crean una cadencia especial.</li>
+                    <li><strong>Intensidad emocional</strong>: el poema busca generar una respuesta afectiva.</li>
+                    <li><strong>Brevedad</strong>: generalmente es más breve que la narrativa (aunque hay poemas extensos).</li>
+                </ul>
+                <div class="grid-cards">
+                    <div class="mini-card">🎭 Subjetividad</div>
+                    <div class="mini-card">🎶 Ritmo</div>
+                    <div class="mini-card">💔 Emoción</div>
+                    <div class="mini-card">🖋️ Lenguaje cuidado</div>
+                </div>
+            </section>
+
+            <!-- ====== ELEMENTOS ====== -->
+            <section id="elementos" class="section-card" aria-labelledby="elementos-title">
+                <h2 id="elementos-title">🧩 Elementos del Género Lírico</h2>
+                <p>Los elementos fundamentales son: <strong>yo poético</strong>, <strong>hablante lírico</strong>, <strong>objeto lírico</strong> y <strong>motivo lírico</strong>. Los desarrollamos en acordeones.</p>
+                <div class="accordion" id="accordionElementos">
+                    <div class="accordion-item"><div class="accordion-header" role="button" tabindex="0">Yo poético <span class="arrow">▾</span></div><div class="accordion-body">Es la voz que habla en el poema, pero no debe confundirse con el autor. Es una <strong>construcción artística</strong> que expresa una subjetividad ficticia.</div></div>
+                    <div class="accordion-item"><div class="accordion-header" role="button" tabindex="0">Hablante lírico <span class="arrow">▾</span></div><div class="accordion-body">Es la entidad que enuncia el poema. Puede adoptar diversas actitudes: <strong>enunciativa</strong>, <strong>apelativa</strong> o <strong>carmínica</strong> (expresiva).</div></div>
+                    <div class="accordion-item"><div class="accordion-header" role="button" tabindex="0">Objeto lírico <span class="arrow">▾</span></div><div class="accordion-body">Es aquello sobre lo que el poeta reflexiona o canta: una persona, un paisaje, un sentimiento, una idea.</div></div>
+                    <div class="accordion-item"><div class="accordion-header" role="button" tabindex="0">Motivo lírico <span class="arrow">▾</span></div><div class="accordion-body">Es la <strong>razón</strong> o <strong>inspiración</strong> que da origen al poema. Puede ser el amor, la muerte, la soledad, la naturaleza, etc.</div></div>
+                </div>
+            </section>
+
+            <!-- ====== YO POÉTICO ====== -->
+            <section id="yopoetico" class="section-card" aria-labelledby="yopoetico-title">
+                <h2 id="yopoetico-title">🎭 El Yo Poético</h2>
+                <p>El <strong>yo poético</strong> es la voz que habla en el poema. No es el autor real, sino una <strong>máscara</strong> que el poeta crea para expresar sentimientos universales a través de una perspectiva personal.</p>
+                <div class="highlight-box">
+                    <strong>📌 Ejemplo:</strong> En el poema "Rima LIII" de Bécquer, el yo poético dice: <em>"Volverán las oscuras golondrinas"</em>, pero no es el propio Bécquer quien habla, sino una voz ficticia que reflexiona sobre el amor perdido.
+                </div>
+            </section>
+
+            <!-- ====== HABLANTE LÍRICO ====== -->
+            <section id="hablante" class="section-card" aria-labelledby="hablante-title">
+                <h2 id="hablante-title">🗣️ El Hablante Lírico</h2>
+                <p>El <strong>hablante lírico</strong> es la instancia que enuncia el poema. Puede adoptar distintas <strong>actitudes líricas</strong>:</p>
+                <ul>
+                    <li><strong>Actitud enunciativa</strong>: el hablante describe o narra algo de forma objetiva.</li>
+                    <li><strong>Actitud apelativa</strong>: el hablante se dirige a un receptor (otro personaje, el lector, un ser ideal).</li>
+                    <li><strong>Actitud carmínica</strong>: el hablante expresa sus emociones y sentimientos más íntimos.</li>
+                </ul>
+            </section>
+
+            <!-- ====== OBJETO LÍRICO ====== -->
+            <section id="objeto" class="section-card" aria-labelledby="objeto-title">
+                <h2 id="objeto-title">🌹 El Objeto Lírico</h2>
+                <p>El <strong>objeto lírico</strong> es el tema o motivo sobre el cual se centra el poema. Puede ser <strong>concreto</strong> (un paisaje, una flor) o <strong>abstracto</strong> (la justicia, la libertad). El objeto lírico es el <strong>punto de partida</strong> de la reflexión poética.</p>
+                <div class="grid-cards">
+                    <div class="mini-card">🌙 La luna</div>
+                    <div class="mini-card">💔 El desamor</div>
+                    <div class="mini-card">🌊 El mar</div>
+                    <div class="mini-card">🔥 La pasión</div>
+                </div>
+            </section>
+
+            <!-- ====== MOTIVO LÍRICO ====== -->
+            <section id="motivo" class="section-card" aria-labelledby="motivo-title">
+                <h2 id="motivo-title">✨ El Motivo Lírico</h2>
+                <p>El <strong>motivo lírico</strong> es la <strong>causa</strong> que impulsa al poeta a escribir. Es la <strong>inspiración</strong> que desencadena la creación poética. Puede ser un sentimiento, una experiencia, una observación o una reflexión.</p>
+                <div class="highlight-box">
+                    <strong>📌 Dato curioso:</strong> Muchos poetas encuentran su motivo lírico en la naturaleza, el amor o la melancolía. Por ejemplo, el motivo de la <em>soledad</em> es recurrente en la poesía romántica.
+                </div>
+            </section>
+
+            <!-- ====== ACTITUDES LÍRICAS ====== -->
+            <section id="actitudes" class="section-card" aria-labelledby="actitudes-title">
+                <h2 id="actitudes-title">🎯 Actitudes Líricas</h2>
+                <p>Las actitudes líricas son las posturas que adopta el hablante frente al objeto lírico:</p>
+                <ul>
+                    <li><strong>Enunciativa</strong>: describe o narra sin implicación emocional.</li>
+                    <li><strong>Apelativa</strong>: interpela a un receptor, busca un diálogo.</li>
+                    <li><strong>Carmínica o expresiva</strong>: manifiesta sus sentimientos de manera directa.</li>
+                </ul>
+                <div class="grid-cards">
+                    <div class="mini-card">📝 Enunciativa</div>
+                    <div class="mini-card">📢 Apelativa</div>
+                    <div class="mini-card">❤️ Carmínica</div>
+                </div>
+            </section>
+
+            <!-- ====== RECURSOS LITERARIOS ====== -->
+            <section id="recursos" class="section-card" aria-labelledby="recursos-title">
+                <h2 id="recursos-title">🎨 Recursos Literarios</h2>
+                <p>Los recursos literarios son herramientas que el poeta utiliza para embellecer el lenguaje y transmitir emociones. Entre ellos destacan:</p>
+                <div class="grid-cards">
+                    <div class="mini-card">🔄 Metáfora</div>
+                    <div class="mini-card">🔍 Símil</div>
+                    <div class="mini-card">🧠 Personificación</div>
+                    <div class="mini-card">📈 Hipérbole</div>
+                    <div class="mini-card">🎵 Aliteración</div>
+                    <div class="mini-card">❓ Retórica</div>
+                </div>
+            </section>
+
+            <!-- ====== FIGURAS LITERARIAS ====== -->
+            <section id="figuras" class="section-card" aria-labelledby="figuras-title">
+                <h2 id="figuras-title">📚 Figuras Literarias más utilizadas</h2>
+                <p>Las figuras literarias son recursos expresivos que realzan el significado poético:</p>
+                <ul>
+                    <li><strong>Metáfora</strong>: identificación de dos términos (<em>"tus ojos son dos estrellas"</em>).</li>
+                    <li><strong>Símil</strong>: comparación explícita con "como" (<em>"blanco como la nieve"</em>).</li>
+                    <li><strong>Personificación</strong>: atribución de cualidades humanas a objetos (<em>"el viento susurra"</em>).</li>
+                    <li><strong>Hipérbole</strong>: exageración (<em>"te quiero más que a mi vida"</em>).</li>
+                    <li><strong>Aliteración</strong>: repetición de sonidos para crear musicalidad.</li>
+                    <li><strong>Anáfora</strong>: repetición de palabras al inicio de versos.</li>
+                </ul>
+                <div class="highlight-box">
+                    <strong>📌 Importante:</strong> El uso adecuado de las figuras literarias enriquece el poema y potencia su efecto estético.
+                </div>
+            </section>
+
+            <!-- ====== MÉTRICA ====== -->
+            <section id="metrica" class="section-card" aria-labelledby="metrica-title">
+                <h2 id="metrica-title">📏 La Métrica</h2>
+                <p>La <strong>métrica</strong> es el estudio de la estructura rítmica de los versos. Incluye la <strong>medida</strong> de los versos (número de sílabas) y la <strong>combinación</strong> de acentos.</p>
+                <ul>
+                    <li><strong>Arte menor</strong>: versos de 2 a 8 sílabas.</li>
+                    <li><strong>Arte mayor</strong>: versos de 9 o más sílabas.</li>
+                    <li><strong>Endecasílabo</strong>: verso de 11 sílabas, muy común en la poesía española.</li>
+                </ul>
+                <div class="concept-map">
+                    <span class="node central">Métrica</span>
+                    <span class="arrow">→</span>
+                    <span class="node">Arte menor</span>
+                    <span class="arrow">→</span>
+                    <span class="node">Arte mayor</span>
+                </div>
+            </section>
+
+            <!-- ====== VERSO ====== -->
+            <section id="verso" class="section-card" aria-labelledby="verso-title">
+                <h2 id="verso-title">✍️ El Verso</h2>
+                <p>El <strong>verso</strong> es la unidad básica del poema. Se caracteriza por su <strong>ritmo</strong> y por su <strong>organización en líneas</strong>. Los versos pueden ser <strong>libres</strong> (sin métrica fija) o <strong>regulares</strong> (siguen un patrón métrico).</p>
+                <div class="highlight-box">
+                    <strong>📌 Consejo:</strong> Al leer un poema, presta atención a la musicalidad que crea la combinación de versos y pausas.
+                </div>
+            </section>
+
+            <!-- ====== ESTROFA ====== -->
+            <section id="estrofa" class="section-card" aria-labelledby="estrofa-title">
+                <h2 id="estrofa-title">📜 La Estrofa</h2>
+                <p>La <strong>estrofa</strong> es un conjunto de versos que se repiten con una estructura fija. Algunas estrofas conocidas son:</p>
+                <ul>
+                    <li><strong>Pareado</strong>: 2 versos.</li>
+                    <li><strong>Terceto</strong>: 3 versos.</li>
+                    <li><strong>Cuarteto</strong>: 4 versos (endecasílabos).</li>
+                    <li><strong>Lira</strong>: combinación de 5 y 7 sílabas.</li>
+                    <li><strong>Soneto</strong>: 14 versos endecasílabos distribuidos en dos cuartetos y dos tercetos.</li>
+                </ul>
+            </section>
+
+            <!-- ====== RIMA ====== -->
+            <section id="rima" class="section-card" aria-labelledby="rima-title">
+                <h2 id="rima-title">🎵 La Rima</h2>
+                <p>La <strong>rima</strong> es la repetición de sonidos al final de los versos. Puede ser:</p>
+                <ul>
+                    <li><strong>Rima consonante</strong>: coinciden todos los sonidos (vocales y consonantes) a partir de la última vocal acentuada.</li>
+                    <li><strong>Rima asonante</strong>: solo coinciden las vocales.</li>
+                    <li><strong>Rima libre</strong>: no hay rima fija.</li>
+                </ul>
+                <div class="grid-cards">
+                    <div class="mini-card">🔵 Consonante</div>
+                    <div class="mini-card">🟢 Asonante</div>
+                    <div class="mini-card">🔴 Libre</div>
+                </div>
+            </section>
+
+            <!-- ====== ESPECIES LÍRICAS ====== -->
+            <section id="especies" class="section-card" aria-labelledby="especies-title">
+                <h2 id="especies-title">🌿 Especies Líricas</h2>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>Especie</th><th>Características</th><th>Ejemplo</th></tr></thead>
+                        <tbody>
+                            <tr><td>Oda</td><td>Poema extenso y elevado, canta a un tema noble.</td><td>Oda a la vida retirada (Fray Luis)</td></tr>
+                            <tr><td>Himno</td><td>Canto de alabanza, a menudo religioso o patriótico.</td><td>Himno nacional</td></tr>
+                            <tr><td>Elegía</td><td>Poema de lamento por la muerte de alguien.</td><td>Elegía a Ramón Sijé (Miguel Hernández)</td></tr>
+                            <tr><td>Égloga</td><td>Poema pastoril que idealiza la vida en el campo.</td><td>Églogas de Garcilaso</td></tr>
+                            <tr><td>Soneto</td><td>14 versos endecasílabos con rima consonante.</td><td>Sonetos de Petrarca</td></tr>
+                            <tr><td>Madrigal</td><td>Poema breve de tema amoroso y estilo delicado.</td><td>Madrigales de Gutierre de Cetina</td></tr>
+                            <tr><td>Canción</td><td>Poema de origen popular, con estribillo.</td><td>Canción del pirata (Espronceda)</td></tr>
+                            <tr><td>Romance lírico</td><td>Poema narrativo en verso, con rima asonante.</td><td>Romances del Cid</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- ====== AUTORES REPRESENTATIVOS ====== -->
+            <section id="autores" class="section-card" aria-labelledby="autores-title">
+                <h2 id="autores-title">✍️ Autores representativos</h2>
+                <ul>
+                    <li><strong>Garcilaso de la Vega</strong> (Renacimiento)</li>
+                    <li><strong>Fray Luis de León</strong> (Renacimiento)</li>
+                    <li><strong>Gustavo Adolfo Bécquer</strong> (Romanticismo)</li>
+                    <li><strong>Antonio Machado</strong> (Generación del 98)</li>
+                    <li><strong>Federico García Lorca</strong> (Generación del 27)</li>
+                    <li><strong>Pablo Neruda</strong> (Poesía contemporánea)</li>
+                    <li><strong>Octavio Paz</strong> (Poesía contemporánea)</li>
+                </ul>
+            </section>
+
+            <!-- ====== OBRAS IMPORTANTES ====== -->
+            <section id="obras" class="section-card" aria-labelledby="obras-title">
+                <h2 id="obras-title">📖 Obras importantes</h2>
+                <ul>
+                    <li><em>Veinte poemas de amor y una canción desesperada</em> – Neruda</li>
+                    <li><em>Rimas</em> – Bécquer</li>
+                    <li><em>Campos de Castilla</em> – Machado</li>
+                    <li><em>Poeta en Nueva York</em> – Lorca</li>
+                    <li><em>La vida es sueño</em> (fragmentos líricos) – Calderón</li>
+                </ul>
+            </section>
+
+            <!-- ====== IMPORTANCIA ====== -->
+            <section id="importancia" class="section-card" aria-labelledby="importancia-title">
+                <h2 id="importancia-title">🌟 Importancia del Género Lírico</h2>
+                <p>La lírica es el género que <strong>humaniza</strong> la literatura. Nos permite explorar el mundo interior, comprender nuestras emociones y conectar con las de otros. Además, desarrolla la <strong>sensibilidad estética</strong> y la <strong>capacidad expresiva</strong> del lenguaje.</p>
+                <div class="highlight-box">
+                    <strong>📌 Recuerda:</strong> La poesía no solo embellece la lengua, sino que también nos ayuda a <em>sentir y pensar</em> de manera más profunda.
+                </div>
+            </section>
+
+            <!-- ====== EJEMPLOS ====== -->
+            <section id="ejemplos" class="section-card" aria-labelledby="ejemplos-title">
+                <h2 id="ejemplos-title">📝 Ejemplos líricos</h2>
+                <div class="accordion" id="accordionEjemplos">
+                    <div class="accordion-item"><div class="accordion-header" role="button" tabindex="0">Soneto de Garcilaso <span class="arrow">▾</span></div><div class="accordion-body"><em>"En tanto que de rosa y de azucena / se muestra la color en vuestro gesto..."</em> (Soneto XXIII). Exalta la belleza femenina y el paso del tiempo.</div></div>
+                    <div class="accordion-item"><div class="accordion-header" role="button" tabindex="0">Rima de Bécquer <span class="arrow">▾</span></div><div class="accordion-body"><em>"Volverán las oscuras golondrinas / en tu balcón sus nidos a colgar..."</em> (Rima LIII). Reflexión sobre el amor perdido.</div></div>
+                    <div class="accordion-item"><div class="accordion-header" role="button" tabindex="0">Oda de Neruda <span class="arrow">▾</span></div><div class="accordion-body"><em>"Me gustas cuando callas porque estás como ausente..."</em> (Poema 15). Intimidad y silencio en el amor.</div></div>
+                </div>
+            </section>
+
+            <!-- ====== CURIOSIDADES ====== -->
+            <section id="curiosidades" class="section-card" aria-labelledby="curiosidades-title">
+                <h2 id="curiosidades-title">🤔 Curiosidades</h2>
+                <ul>
+                    <li>El poema más corto de la historia es <em>"Viento"</em> de Octavio Paz: <em>"Viento / del mar / en la / frente."</em></li>
+                    <li>Safo, la poetisa griega, fue llamada la "décima musa" por Platón.</li>
+                    <li>El soneto tiene su origen en Italia y fue popularizado por Petrarca en el siglo XIV.</li>
+                    <li>La rima asonante es característica del romancero español.</li>
+                </ul>
+            </section>
+
+            <!-- ====== ERRORES FRECUENTES ====== -->
+            <section id="errores" class="section-card" aria-labelledby="errores-title">
+                <h2 id="errores-title">⚠️ Errores frecuentes al analizar poesía</h2>
+                <ul>
+                    <li><strong>Confundir al yo poético con el autor</strong>: no siempre el poeta habla de sí mismo.</li>
+                    <li><strong>Ignorar el contexto histórico</strong>: la poesía refleja su época.</li>
+                    <li><strong>No reconocer las figuras literarias</strong>: pasan desapercibidas y se pierde riqueza.</li>
+                    <li><strong>Leer sin ritmo</strong>: la musicalidad es esencial en la lírica.</li>
+                </ul>
+            </section>
+
+            <!-- ====== ACTIVIDADES ====== -->
+            <section id="actividades" class="section-card" aria-labelledby="actividades-title">
+                <h2 id="actividades-title">📝 Actividades</h2>
+                <p>Te invitamos a escribir un <strong>poema breve</strong> (4 versos) que exprese un sentimiento personal. Luego, identifica el objeto lírico y la actitud del hablante.</p>
+                <p>También puedes analizar un poema de tu autor favorito y señalar sus recursos literarios.</p>
+            </section>
+
+            <!-- ====== EJERCICIOS ====== -->
+            <section id="ejercicios" class="section-card" aria-labelledby="ejercicios-title">
+                <h2 id="ejercicios-title">✏️ Ejercicios interactivos</h2>
+                <div class="game-container">
+                    <h3>🔹 Flashcards: figuras literarias</h3>
+                    <div class="flashcard" id="flashcard" role="button" tabindex="0" aria-label="Tarjeta de figura literaria">
+                        <div class="inner">
+                            <div class="front" id="flashFront">Metáfora</div>
+                            <div class="back" id="flashBack">Identificación de dos términos sin comparación explícita.</div>
+                        </div>
+                    </div>
+                    <div class="flex-center mt-2">
+                        <button class="btn" id="flashPrev">◀ Anterior</button>
+                        <button class="btn" id="flashNext">Siguiente ▶</button>
+                    </div>
+                </div>
+                <div class="game-container">
+                    <h3>🔹 Memorama de especies líricas</h3>
+                    <p>Empareja cada especie con su definición.</p>
+                    <div id="memoramaGrid" style="display:grid;grid-template-columns:repeat(4,1fr);gap:0.8rem;max-width:450px;margin:1rem auto;"></div>
+                    <button class="btn" id="resetMemorama">Reiniciar Memorama</button>
+                </div>
+            </section>
+
+            <!-- ====== QUIZ ====== -->
+            <section id="quiz" class="section-card" aria-labelledby="quiz-title">
+                <h2 id="quiz-title">🧠 Quiz de evaluación</h2>
+                <div id="quizContainer"></div>
+                <div class="flex-center mt-2">
+                    <button class="btn" id="submitQuiz">Calificar</button>
+                    <button class="btn btn-secondary" id="resetQuiz">Reiniciar</button>
+                </div>
+                <div id="quizResult" class="quiz-result" style="display:none;"></div>
+            </section>
+
+            <!-- ====== CONCLUSIÓN ====== -->
+            <section id="conclusion" class="section-card" aria-labelledby="conclusion-title">
+                <h2 id="conclusion-title">🎯 Conclusión</h2>
+                <p>El género lírico es el <strong>espejo del alma</strong>. Nos permite expresar lo inefable, cantar la belleza y reflexionar sobre la condición humana. Te animamos a seguir explorando la poesía y, sobre todo, a escribir tus propios versos.</p>
+            </section>
+
+            <!-- ====== BIBLIOGRAFÍA ====== -->
+            <section id="bibliografia" class="section-card" aria-labelledby="bibliografia-title">
+                <h2 id="bibliografia-title">📚 Bibliografía</h2>
+                <ul>
+                    <li>Alonso, D. (1972). <em>Poesía española</em>. Gredos.</li>
+                    <li>Bachelard, G. (1957). <em>La poética del espacio</em>. FCE.</li>
+                    <li>Paz, O. (1956). <em>El arco y la lira</em>. FCE.</li>
+                    <li>García Berrio, A. (1989). <em>Forma y sentido del texto poético</em>. Cátedra.</li>
+                </ul>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- ===== LIGHTBOX ===== -->
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Visor de imágenes">
+        <button class="close-lb" id="closeLb" aria-label="Cerrar">✕</button>
+        <button class="nav-lb prev" id="lbPrev" aria-label="Anterior">‹</button>
+        <button class="nav-lb next" id="lbNext" aria-label="Siguiente">›</button>
+        <img src="" alt="Imagen ampliada" id="lbImage">
+        <div class="caption" id="lbCaption"></div>
+    </div>
+
+    <script>
+        // ============================================================
+        //  JAVASCRIPT – TODAS LAS FUNCIONALIDADES (GÉNERO LÍRICO)
+        // ============================================================
+
+        (function() {
+            'use strict';
+
+            // ---------- ESTADO ----------
+            const state = {
+                dark: localStorage.getItem('gl-dark') === 'true',
+                progress: 0,
+                completados: new Set(),
+                quizAttempts: 0,
+                memoramaPairs: [],
+                memoramaFlipped: [],
+                memoramaLocked: false,
+                flashIndex: 0,
+                flashData: [
+                    { front: 'Metáfora', back: 'Identificación de dos términos (ej: "tus ojos son luceros")' },
+                    { front: 'Símil', back: 'Comparación con "como" (ej: "blanco como la nieve")' },
+                    { front: 'Personificación', back: 'Cualidades humanas a objetos (ej: "el viento gime")' },
+                    { front: 'Hipérbole', back: 'Exageración (ej: "te quiero más que a mi vida")' },
+                    { front: 'Aliteración', back: 'Repetición de sonidos para crear musicalidad' },
+                    { front: 'Anáfora', back: 'Repetición de palabras al inicio de versos' }
+                ],
+                currentImageIndex: 0,
+                galleryImages: [
+                    { src: 'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22300%22%3E%3Crect width=%22400%22 height=%22300%22 fill=%22%23a66b4a%22/%3E%3Ctext x=%22200%22 y=%22150%22 text-anchor=%22middle%22 fill=%22%23fff%22 font-size=%2230%22 font-family=%22serif%22%3E📜 Poesía%3C/text%3E%3C/svg%3E',
+                        caption: 'Manuscrito poético' },
+                    { src: 'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22300%22%3E%3Crect width=%22400%22 height=%22300%22 fill=%22%23c99b7a%22/%3E%3Ctext x=%22200%22 y=%22150%22 text-anchor=%22middle%22 fill=%22%23fff%22 font-size=%2230%22 font-family=%22serif%22%3E🌅 Atardecer%3C/text%3E%3C/svg%3E',
+                        caption: 'Atardecer inspirador' },
+                    { src: 'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22300%22%3E%3Crect width=%22400%22 height=%22300%22 fill=%22%23b5835a%22/%3E%3Ctext x=%22200%22 y=%22150%22 text-anchor=%22middle%22 fill=%22%23fff%22 font-size=%2230%22 font-family=%22serif%22%3E🪕 Lira%3C/text%3E%3C/svg%3E',
+                        caption: 'Lira griega' }
+                ]
+            };
+
+            // ---------- DOM REFS ----------
+            const $ = (sel) => document.querySelector(sel);
+            const $$ = (sel) => document.querySelectorAll(sel);
+
+            const welcome = $('#welcome');
+            const startBtn = $('#startBtn');
+            const searchInput = $('#searchInput');
+            const progressFill = $('#progressFill');
+            const progressLabel = $('#progressLabel');
+            const themeToggle = $('#themeToggle');
+            const backTop = $('#backTop');
+            const navLinks = $$('#navList a');
+            const sections = $$('.section-card');
+            const lightbox = $('#lightbox');
+            const lbImage = $('#lbImage');
+            const lbCaption = $('#lbCaption');
+            const closeLb = $('#closeLb');
+            const lbPrev = $('#lbPrev');
+            const lbNext = $('#lbNext');
+
+            // ---------- BIENVENIDA ----------
+            startBtn.addEventListener('click', () => {
+                welcome.classList.add('hidden');
+                setTimeout(() => { welcome.style.display = 'none'; }, 800);
+                initQuiz();
+                initMemorama();
+                updateProgress();
+            });
+
+            // ---------- MODO OSCURO ----------
+            function applyTheme(dark) {
+                document.documentElement.classList.toggle('dark', dark);
+                localStorage.setItem('gl-dark', dark);
+                state.dark = dark;
+                const icon = themeToggle.querySelector('svg');
+                if (dark) {
+                    icon.innerHTML =
+                        '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+                } else {
+                    icon.innerHTML =
+                        '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>';
+                }
+            }
+            applyTheme(state.dark);
+            themeToggle.addEventListener('click', () => applyTheme(!state.dark));
+
+            // ---------- VOLVER ARRIBA ----------
+            backTop.addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            // ---------- NAVEGACIÓN MENÚ ----------
+            navLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const target = link.dataset.target;
+                    const el = document.getElementById(target);
+                    if (el) {
+                        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                    navLinks.forEach(l => l.classList.remove('active'));
+                    link.classList.add('active');
+                });
+            });
+
+            window.addEventListener('scroll', () => {
+                let current = '';
+                sections.forEach(sec => {
+                    const rect = sec.getBoundingClientRect();
+                    if (rect.top <= 120) {
+                        current = sec.id;
+                    }
+                });
+                navLinks.forEach(link => {
+                    link.classList.toggle('active', link.dataset.target === current);
+                });
+            });
+
+            // ---------- BUSCADOR ----------
+            searchInput.addEventListener('input', function() {
+                const term = this.value.trim().toLowerCase();
+                document.querySelectorAll('.highlight').forEach(el => {
+                    const parent = el.parentNode;
+                    parent.replaceChild(document.createTextNode(el.textContent), el);
+                    parent.normalize();
+                });
+                if (term.length < 2) return;
+
+                const walker = document.createTreeWalker(
+                    document.getElementById('mainContent'),
+                    NodeFilter.SHOW_TEXT, {
+                        acceptNode: function(node) {
+                            if (node.parentElement.closest('header') || node.parentElement.closest('aside') ||
+                                node.parentElement.closest('.lightbox') || node.parentElement.closest(
+                                    '#welcome')) {
+                                return NodeFilter.FILTER_REJECT;
+                            }
+                            return NodeFilter.FILTER_ACCEPT;
+                        }
+                    }
+                );
+                const nodes = [];
+                while (walker.nextNode()) nodes.push(walker.currentNode);
+                nodes.forEach(node => {
+                    const text = node.textContent;
+                    if (text.toLowerCase().includes(term)) {
+                        const span = document.createElement('span');
+                        span.className = 'highlight';
+                        span.textContent = text;
+                        node.parentNode.replaceChild(span, node);
+                    }
+                });
+            });
+
+            // ---------- PROGRESO ----------
+            function updateProgress() {
+                const total = sections.length;
+                const done = state.completados.size;
+                const pct = Math.min(100, Math.round((done / total) * 100));
+                progressFill.style.width = pct + '%';
+                progressLabel.textContent = pct + '%';
+                state.progress = pct;
+                localStorage.setItem('gl-progress', pct);
+            }
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        state.completados.add(entry.target.id);
+                        updateProgress();
+                    }
+                });
+            }, { threshold: 0.4 });
+            sections.forEach(sec => observer.observe(sec));
+
+            const saved = localStorage.getItem('gl-progress');
+            if (saved) {
+                const pct = parseInt(saved, 10);
+                progressFill.style.width = pct + '%';
+                progressLabel.textContent = pct + '%';
+            }
+
+            // ---------- ACORDEONES ----------
+            $$('.accordion-header').forEach(header => {
+                header.addEventListener('click', function() {
+                    const item = this.parentElement;
+                    const isOpen = item.classList.contains('open');
+                    const parent = item.parentElement;
+                    parent.querySelectorAll('.accordion-item').forEach(child => {
+                        if (child !== item) child.classList.remove('open');
+                    });
+                    item.classList.toggle('open', !isOpen);
+                });
+                header.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        header.click();
+                    }
+                });
+            });
+
+            // ---------- GALERÍA ----------
+            function openLightbox(index) {
+                const img = state.galleryImages[index];
+                if (!img) return;
+                lbImage.src = img.src;
+                lbCaption.textContent = img.caption;
+                state.currentImageIndex = index;
+                lightbox.classList.add('open');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeLightbox() {
+                lightbox.classList.remove('open');
+                document.body.style.overflow = '';
+            }
+
+            const ejemplosSection = document.getElementById('ejemplos');
+            if (ejemplosSection) {
+                const galleryDiv = document.createElement('div');
+                galleryDiv.className = 'gallery';
+                state.galleryImages.forEach((img, i) => {
+                    const item = document.createElement('div');
+                    item.className = 'gallery-item';
+                    item.setAttribute('role', 'button');
+                    item.setAttribute('tabindex', '0');
+                    item.setAttribute('aria-label', 'Abrir imagen: ' + img.caption);
+                    const imgEl = document.createElement('img');
+                    imgEl.src = img.src;
+                    imgEl.alt = img.caption;
+                    item.appendChild(imgEl);
+                    item.addEventListener('click', () => openLightbox(i));
+                    item.addEventListener('keydown', (e) => { if (e.key === 'Enter') openLightbox(i); });
+                    galleryDiv.appendChild(item);
+                });
+                ejemplosSection.appendChild(galleryDiv);
+            }
+
+            closeLb.addEventListener('click', closeLightbox);
+            lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
+            lbPrev.addEventListener('click', () => {
+                const idx = (state.currentImageIndex - 1 + state.galleryImages.length) % state.galleryImages.length;
+                openLightbox(idx);
+            });
+            lbNext.addEventListener('click', () => {
+                const idx = (state.currentImageIndex + 1) % state.galleryImages.length;
+                openLightbox(idx);
+            });
+            document.addEventListener('keydown', (e) => {
+                if (!lightbox.classList.contains('open')) return;
+                if (e.key === 'Escape') closeLightbox();
+                if (e.key === 'ArrowLeft') lbPrev.click();
+                if (e.key === 'ArrowRight') lbNext.click();
+            });
+
+            // ---------- FLASHCARDS ----------
+            const flashcard = $('#flashcard');
+            const flashFront = $('#flashFront');
+            const flashBack = $('#flashBack');
+            const flashPrev = $('#flashPrev');
+            const flashNext = $('#flashNext');
+
+            function updateFlashcard() {
+                const data = state.flashData[state.flashIndex];
+                flashFront.textContent = data.front;
+                flashBack.textContent = data.back;
+                flashcard.classList.remove('flipped');
+            }
+            flashcard.addEventListener('click', () => {
+                flashcard.classList.toggle('flipped');
+            });
+            flashcard.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    flashcard.click();
+                }
+            });
+            flashPrev.addEventListener('click', () => {
+                state.flashIndex = (state.flashIndex - 1 + state.flashData.length) % state.flashData.length;
+                updateFlashcard();
+            });
+            flashNext.addEventListener('click', () => {
+                state.flashIndex = (state.flashIndex + 1) % state.flashData.length;
+                updateFlashcard();
+            });
+            updateFlashcard();
+
+            // ---------- MEMORAMA ----------
+            const memoramaGrid = $('#memoramaGrid');
+            const resetMemoramaBtn = $('#resetMemorama');
+            let memoramaCards = [];
+            let flippedIndices = [];
+            let matchedPairs = 0;
+            let memoramaLocked = false;
+
+            const especies = [
+                { id: 1, term: 'Oda', def: 'Poema de alabanza a un tema noble' },
+                { id: 2, term: 'Elegía', def: 'Lamento por la muerte de alguien' },
+                { id: 3, term: 'Soneto', def: '14 versos endecasílabos' },
+                { id: 4, term: 'Madrigal', def: 'Poema breve de tema amoroso' },
+                { id: 5, term: 'Égloga', def: 'Poema pastoril idealizado' },
+                { id: 6, term: 'Himno', def: 'Canto de alabanza religioso o patriótico' },
+            ];
+
+            function shuffleArray(arr) {
+                for (let i = arr.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [arr[i], arr[j]] = [arr[j], arr[i]];
+                }
+                return arr;
+            }
+
+            function initMemorama() {
+                const pairs = [];
+                especies.forEach(t => {
+                    pairs.push({ id: t.id, type: 'term', text: t.term, pairId: t.id });
+                    pairs.push({ id: t.id, type: 'def', text: t.def, pairId: t.id });
+                });
+                state.memoramaPairs = shuffleArray(pairs);
+                matchedPairs = 0;
+                flippedIndices = [];
+                memoramaLocked = false;
+                renderMemorama();
+            }
+
+            function renderMemorama() {
+                memoramaGrid.innerHTML = '';
+                const pairs = state.memoramaPairs;
+                pairs.forEach((item, index) => {
+                    const card = document.createElement('div');
+                    card.className = 'memorama-card';
+                    card.dataset.index = index;
+                    card.dataset.pairId = item.pairId;
+                    card.dataset.type = item.type;
+                    card.style.cssText =
+                        'background:var(--bg-card);border:1px solid var(--border-glass);border-radius:12px;padding:0.8rem;text-align:center;cursor:pointer;transition:0.2s;display:flex;align-items:center;justify-content:center;min-height:70px;font-size:0.85rem;';
+                    card.textContent = '?';
+                    card.addEventListener('click', () => flipMemoramaCard(index));
+                    memoramaGrid.appendChild(card);
+                });
+                memoramaCards = document.querySelectorAll('.memorama-card');
+                flippedIndices = [];
+                matchedPairs = 0;
+                memoramaLocked = false;
+            }
+
+            function flipMemoramaCard(index) {
+                if (memoramaLocked) return;
+                const card = memoramaCards[index];
+                if (!card) return;
+                if (card.dataset.matched === 'true') return;
+                if (flippedIndices.includes(index)) return;
+
+                const pair = state.memoramaPairs[index];
+                card.textContent = pair.text;
+                card.style.background = 'var(--primary-light)';
+                card.style.color = '#fff';
+                flippedIndices.push(index);
+
+                if (flippedIndices.length === 2) {
+                    memoramaLocked = true;
+                    const idx1 = flippedIndices[0];
+                    const idx2 = flippedIndices[1];
+                    const card1 = memoramaCards[idx1];
+                    const card2 = memoramaCards[idx2];
+                    const pair1 = state.memoramaPairs[idx1];
+                    const pair2 = state.memoramaPairs[idx2];
+
+                    if (pair1.pairId === pair2.pairId && pair1.type !== pair2.type) {
+                        card1.dataset.matched = 'true';
+                        card2.dataset.matched = 'true';
+                        card1.style.background = '#4caf50';
+                        card2.style.background = '#4caf50';
+                        card1.style.color = '#fff';
+                        card2.style.color = '#fff';
+                        matchedPairs++;
+                        flippedIndices = [];
+                        memoramaLocked = false;
+                        if (matchedPairs === especies.length) {
+                            setTimeout(() => {
+                                alert('¡Has completado el memorama! 🎉');
+                            }, 300);
+                        }
+                    } else {
+                        setTimeout(() => {
+                            card1.textContent = '?';
+                            card2.textContent = '?';
+                            card1.style.background = 'var(--bg-card)';
+                            card2.style.background = 'var(--bg-card)';
+                            card1.style.color = 'var(--text)';
+                            card2.style.color = 'var(--text)';
+                            flippedIndices = [];
+                            memoramaLocked = false;
+                        }, 800);
+                    }
+                }
+            }
+
+            resetMemoramaBtn.addEventListener('click', initMemorama);
+            initMemorama();
+
+            // ---------- QUIZ ----------
+            const quizQuestions = [{
+                type: 'multiple',
+                question: '¿Qué es el yo poético?',
+                options: ['El autor del poema', 'La voz ficticia que habla en el poema', 'El lector', 'El objeto lírico'],
+                answer: 1
+            }, {
+                type: 'truefalse',
+                question: 'La rima consonante solo coincide en las vocales.',
+                answer: false
+            }, {
+                type: 'complete',
+                question: 'El verso de 11 sílabas se llama __________.',
+                answer: 'endecasílabo'
+            }, {
+                type: 'multiple',
+                question: '¿Cuál de estas es una actitud lírica?',
+                options: ['Enunciativa', 'Narrativa', 'Dramática', 'Descriptiva'],
+                answer: 0
+            }, {
+                type: 'truefalse',
+                question: 'La oda es un poema de alabanza.',
+                answer: true
+            }, {
+                type: 'multiple',
+                question: '¿Qué figura literaria consiste en atribuir cualidades humanas a objetos?',
+                options: ['Metáfora', 'Símil', 'Personificación', 'Hipérbole'],
+                answer: 2
+            }];
+
+            let quizAnswers = [];
+
+            function initQuiz() {
+                const container = $('#quizContainer');
+                container.innerHTML = '';
+                quizAnswers = [];
+                quizQuestions.forEach((q, i) => {
+                    const div = document.createElement('div');
+                    div.className = 'quiz-question';
+                    div.dataset.qindex = i;
+                    const title = document.createElement('p');
+                    title.innerHTML = `<strong>${i+1}. ${q.question}</strong>`;
+                    div.appendChild(title);
+
+                    const optDiv = document.createElement('div');
+                    optDiv.className = 'options';
+
+                    if (q.type === 'multiple') {
+                        q.options.forEach((opt, oi) => {
+                            const label = document.createElement('label');
+                            const input = document.createElement('input');
+                            input.type = 'radio';
+                            input.name = 'q' + i;
+                            input.value = oi;
+                            label.appendChild(input);
+                            label.appendChild(document.createTextNode(opt));
+                            optDiv.appendChild(label);
+                        });
+                    } else if (q.type === 'truefalse') {
+                        ['Verdadero', 'Falso'].forEach((val, vi) => {
+                            const label = document.createElement('label');
+                            const input = document.createElement('input');
+                            input.type = 'radio';
+                            input.name = 'q' + i;
+                            input.value = vi === 0 ? 'true' : 'false';
+                            label.appendChild(input);
+                            label.appendChild(document.createTextNode(val));
+                            optDiv.appendChild(label);
+                        });
+                    } else if (q.type === 'complete') {
+                        const input = document.createElement('input');
+                        input.type = 'text';
+                        input.placeholder = 'Escribe tu respuesta...';
+                        input.style.cssText =
+                            'width:100%;padding:0.6rem;border-radius:12px;border:1px solid var(--border-glass);background:var(--glass);color:var(--text);';
+                        optDiv.appendChild(input);
+                    }
+                    div.appendChild(optDiv);
+                    container.appendChild(div);
+                });
+            }
+
+            $('#submitQuiz').addEventListener('click', function() {
+                const container = $('#quizContainer');
+                const questions = container.querySelectorAll('.quiz-question');
+                let correct = 0;
+                let total = quizQuestions.length;
+
+                questions.forEach((qDiv, idx) => {
+                    const q = quizQuestions[idx];
+                    let userAnswer = null;
+                    if (q.type === 'multiple' || q.type === 'truefalse') {
+                        const selected = qDiv.querySelector('input:checked');
+                        if (selected) {
+                            userAnswer = selected.value;
+                        }
+                    } else if (q.type === 'complete') {
+                        const input = qDiv.querySelector('input[type="text"]');
+                        if (input) userAnswer = input.value.trim().toLowerCase();
+                    }
+                    let isCorrect = false;
+                    if (q.type === 'multiple') {
+                        isCorrect = (userAnswer !== null && parseInt(userAnswer) === q.answer);
+                    } else if (q.type === 'truefalse') {
+                        const expected = q.answer ? 'true' : 'false';
+                        isCorrect = (userAnswer === expected);
+                    } else if (q.type === 'complete') {
+                        isCorrect = (userAnswer === q.answer.toLowerCase());
+                    }
+                    if (isCorrect) correct++;
+                    const feedback = document.createElement('div');
+                    feedback.style.cssText =
+                        'margin-top:0.5rem;font-weight:600;';
+                    feedback.textContent = isCorrect ? '✅ Correcto' : '❌ Incorrecto';
+                    const old = qDiv.querySelector('.feedback');
+                    if (old) old.remove();
+                    feedback.className = 'feedback';
+                    qDiv.appendChild(feedback);
+                });
+
+                const pct = Math.round((correct / total) * 100);
+                const resultDiv = $('#quizResult');
+                resultDiv.style.display = 'block';
+                resultDiv.innerHTML = `
+                        <p>Puntaje: ${correct} / ${total} (${pct}%)</p>
+                        <p>${pct >= 70 ? '¡Excelente! ✅' : 'Sigue practicando. 📚'}</p>
+                    `;
+                state.quizAttempts++;
+                localStorage.setItem('gl-quiz-attempts', state.quizAttempts);
+            });
+
+            $('#resetQuiz').addEventListener('click', function() {
+                initQuiz();
+                $('#quizResult').style.display = 'none';
+            });
+
+            const attempts = localStorage.getItem('gl-quiz-attempts');
+            if (attempts) state.quizAttempts = parseInt(attempts, 10);
+
+            // ---------- ACCESIBILIDAD ----------
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    if (lightbox.classList.contains('open')) closeLightbox();
+                }
+            });
+
+            console.log('📜 Plataforma Género Lírico cargada correctamente.');
+        })();
+    </script>
+
+</body>
+</html>
